@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 160 30% 4%;
+    --foreground: 140 20% 90%;
+
+    --card: 160 25% 8%;
+    --card-foreground: 140 20% 90%;
+
+    --popover: 160 25% 8%;
+    --popover-foreground: 140 20% 90%;
+
+    --primary: 145 60% 45%;
+    --primary-foreground: 160 30% 4%;
+
+    --secondary: 200 50% 20%;
+    --secondary-foreground: 140 20% 90%;
+
+    --muted: 160 20% 12%;
+    --muted-foreground: 160 15% 55%;
+
+    --accent: 55 80% 55%;
+    --accent-foreground: 160 30% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 20% 15%;
+    --input: 160 20% 15%;
+    --ring: 145 60% 45%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(145 60% 45%), hsl(55 80% 55%));
+    --gradient-overlay: linear-gradient(180deg, hsla(160, 30%, 4%, 0.3) 0%, hsla(160, 30%, 4%, 0.85) 100%);
+    --glass-bg: hsla(160, 25%, 8%, 0.4);
+    --glass-border: hsla(140, 20%, 90%, 0.08);
+    --glass-shadow: 0 8px 32px hsla(160, 30%, 4%, 0.6);
+
+    --sidebar-background: 160 25% 6%;
+    --sidebar-foreground: 140 20% 90%;
+    --sidebar-primary: 145 60% 45%;
+    --sidebar-primary-foreground: 160 30% 4%;
+    --sidebar-accent: 160 20% 12%;
+    --sidebar-accent-foreground: 140 20% 90%;
+    --sidebar-border: 160 20% 15%;
+    --sidebar-ring: 145 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden;
+    box-shadow: 0 0 20px hsla(145, 60%, 45%, 0.3), 0 0 60px hsla(145, 60%, 45%, 0.1);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 30px hsla(145, 60%, 45%, 0.5), 0 0 80px hsla(145, 60%, 45%, 0.2);
+  }
+}
